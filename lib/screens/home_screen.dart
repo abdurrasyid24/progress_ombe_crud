@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import '../models/order_model.dart';
-import '../models/blog_model.dart';
 import 'blog_screen.dart';
 import 'my_orders_screen.dart';
 
@@ -75,15 +73,23 @@ class _HomeScreenState extends State<HomeScreen> {
           _buildMenuItem(
             'Espresso',
             '3.99',
-            'https://example.com/espresso.jpg',
+            'https://upload.wikimedia.org/wikipedia/commons/4/41/Espresso_BW_1.jpg',
           ),
           _buildMenuItem(
             'Cappuccino',
             '4.99',
-            'https://example.com/cappuccino.jpg',
+            'https://upload.wikimedia.org/wikipedia/commons/4/41/Espresso_BW_1.jpg',
           ),
-          _buildMenuItem('Latte', '4.49', 'https://example.com/latte.jpg'),
-          _buildMenuItem('Mocha', '5.49', 'https://example.com/mocha.jpg'),
+          _buildMenuItem(
+            'Latte',
+            '4.49',
+            'https://upload.wikimedia.org/wikipedia/commons/4/41/Espresso_BW_1.jpg',
+          ),
+          _buildMenuItem(
+            'Mocha',
+            '5.49',
+            'https://upload.wikimedia.org/wikipedia/commons/4/41/Espresso_BW_1.jpg',
+          ),
         ],
       ),
     );
