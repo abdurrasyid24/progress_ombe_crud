@@ -1,56 +1,113 @@
 import 'package:flutter/material.dart';
-import '../models/blog_model.dart';
+import '../models/product_model.dart';
 import 'blog_detail_screen.dart';
 
-class BlogScreen extends StatelessWidget {
-  const BlogScreen({super.key});
+class ProductScreen extends StatelessWidget {
+  const ProductScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Blog')),
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        title: const Text(
+          'All Beverages',
+          style: TextStyle(fontWeight: FontWeight.w600),
+        ),
+        centerTitle: true,
+        elevation: 0,
+      ),
       body: ListView.builder(
-        itemCount: dummyBlogs.length,
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+        itemCount: dummyProducts.length,
         itemBuilder: (context, index) {
-          final blog = dummyBlogs[index];
-          return Card(
-            margin: const EdgeInsets.all(8),
+          final product = dummyProducts[index];
+          return Container(
+            margin: const EdgeInsets.only(bottom: 14),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(18),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.04),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
             child: InkWell(
+              borderRadius: BorderRadius.circular(18),
               onTap: () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => BlogDetailScreen(blog: blog),
+                    builder: (_) => BlogDetailScreen(product: product),
                   ),
                 );
               },
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Image.network(
-                    blog.imageUrl,
-                    height: 200,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
+                  ClipRRect(
+                    borderRadius: const BorderRadius.horizontal(
+                      left: Radius.circular(18),
+                    ),
+                    child: Image.asset(
+                      product.imagePath,
+                      width: 100,
+                      height: 100,
+                      fit: BoxFit.contain,
+                    ),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          blog.title,
-                          style: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 12,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            product.name,
+                            style: const TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.black,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          blog.content.substring(0, 100) + '...',
-                          style: const TextStyle(color: Colors.grey),
-                        ),
-                      ],
+                          const SizedBox(height: 6),
+                          Text(
+                            '\$${product.price.toStringAsFixed(1)}',
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Row(
+                            children: [
+                              Icon(Icons.star, size: 16, color: Colors.orange[400]),
+                              const SizedBox(width: 4),
+                              Text(
+                                product.rating.toString(),
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              const Spacer(),
+                              Text(
+                                '${product.points} Pts',
+                                style: const TextStyle(
+                                  color: Color(0xFF1E6B4C),
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
