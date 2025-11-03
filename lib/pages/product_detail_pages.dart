@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:ombe/pages/checkout/payment_method_page.dart';
 import '../models/product_model.dart';
 
-class BlogDetailScreen extends StatefulWidget {
+class ProductDetailPage extends StatefulWidget {
   final Product product;
-  const BlogDetailScreen({super.key, required this.product});
+  const ProductDetailPage({super.key, required this.product});
 
   @override
-  State<BlogDetailScreen> createState() => _BlogDetailScreenState();
+  State<ProductDetailPage> createState() => _ProductDetailPageState();
 }
 
-class _BlogDetailScreenState extends State<BlogDetailScreen> {
+class _ProductDetailPageState extends State<ProductDetailPage> {
   static const Color kGreen = Color(0xFF1E6B4C);
   static const Color kOrange = Color(0xFFF4A259);
 
@@ -27,8 +28,6 @@ class _BlogDetailScreenState extends State<BlogDetailScreen> {
         children: [
           // Latar hijau atas
           Container(height: 320, color: kGreen),
-
-          // ======= KONTEN SCROLLABLE =======
           SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.only(bottom: 110),
@@ -36,8 +35,10 @@ class _BlogDetailScreenState extends State<BlogDetailScreen> {
                 children: [
                   // HEADER
                   Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
                     child: Row(
                       children: [
                         InkWell(
@@ -50,8 +51,10 @@ class _BlogDetailScreenState extends State<BlogDetailScreen> {
                               color: Colors.white.withOpacity(0.15),
                               shape: BoxShape.circle,
                             ),
-                            child: const Icon(Icons.arrow_back,
-                                color: Colors.white),
+                            child: const Icon(
+                              Icons.arrow_back,
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                         const Spacer(),
@@ -71,14 +74,14 @@ class _BlogDetailScreenState extends State<BlogDetailScreen> {
                             color: Colors.white.withOpacity(0.15),
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(Icons.bookmark_border,
-                              color: Colors.white),
+                          child: const Icon(
+                            Icons.bookmark_border,
+                            color: Colors.white,
+                          ),
                         ),
                       ],
                     ),
                   ),
-
-                  // CUP + CARD
                   Stack(
                     clipBehavior: Clip.none,
                     children: [
@@ -162,8 +165,6 @@ class _BlogDetailScreenState extends State<BlogDetailScreen> {
                               ],
                             ),
                             const SizedBox(height: 22),
-
-                            // Harga + counter
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               crossAxisAlignment: CrossAxisAlignment.center,
@@ -200,7 +201,8 @@ class _BlogDetailScreenState extends State<BlogDetailScreen> {
                                 Container(
                                   height: 50,
                                   padding: const EdgeInsets.symmetric(
-                                      horizontal: 16),
+                                    horizontal: 16,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: Colors.white,
                                     borderRadius: BorderRadius.circular(26),
@@ -216,8 +218,10 @@ class _BlogDetailScreenState extends State<BlogDetailScreen> {
                                             if (qty > 0) qty--;
                                           });
                                         },
-                                        child: const Icon(Icons.remove,
-                                            color: Colors.black54),
+                                        child: const Icon(
+                                          Icons.remove,
+                                          color: Colors.black54,
+                                        ),
                                       ),
                                       const SizedBox(width: 18),
                                       Text(
@@ -234,8 +238,10 @@ class _BlogDetailScreenState extends State<BlogDetailScreen> {
                                             qty++;
                                           });
                                         },
-                                        child:
-                                            const Icon(Icons.add, color: kGreen),
+                                        child: const Icon(
+                                          Icons.add,
+                                          color: kGreen,
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -245,8 +251,6 @@ class _BlogDetailScreenState extends State<BlogDetailScreen> {
                           ],
                         ),
                       ),
-
-                      // BADGE 4.5
                       Positioned(
                         top: 136,
                         right: 24,
@@ -297,8 +301,6 @@ class _BlogDetailScreenState extends State<BlogDetailScreen> {
               ),
             ),
           ),
-
-          // ====== TOMBOL BAWAH ======
           Align(
             alignment: Alignment.bottomCenter,
             child: SafeArea(
@@ -313,7 +315,15 @@ class _BlogDetailScreenState extends State<BlogDetailScreen> {
                     child: Material(
                       color: kGreen,
                       child: InkWell(
-                        onTap: () {},
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const PaymentMethodPage(),
+                            ),
+                          );
+                        },
+
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [

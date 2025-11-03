@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:ombe/pages/my_orders_screen.dart';
 import '../models/product_model.dart';
 import '../models/category_model.dart';
-import 'blog_detail_screen.dart';
-import 'blog_screen.dart';
-import 'my_orders_screen.dart';
+import 'product_detail_pages.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -25,17 +24,18 @@ class _HomeScreenState extends State<HomeScreen> {
         child: CustomScrollView(
           clipBehavior: Clip.none,
           slivers: [
-            // HEADER
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 14, 20, 12),
+                padding: const EdgeInsets.fromLTRB(20, 14, 20, 18),
                 child: Row(
                   children: [
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: const [
-                        Text('Good Morning',
-                            style: TextStyle(fontSize: 13, color: Colors.black87)),
+                        Text(
+                          'Good Morning',
+                          style: TextStyle(fontSize: 13, color: Colors.black87),
+                        ),
                         SizedBox(height: 2),
                         Text(
                           'Williams',
@@ -96,12 +96,11 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
 
-            // SEARCH
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Container(
-                  height: 48,
+                  height: 60,
                   decoration: BoxDecoration(
                     color: kSearchBg,
                     borderRadius: BorderRadius.circular(40),
@@ -129,9 +128,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
 
-            const SliverToBoxAdapter(child: SizedBox(height: 28)),
-
-            // HERO PRODUCTS
+            const SliverToBoxAdapter(child: SizedBox(height: 60)),
             SliverToBoxAdapter(
               child: SizedBox(
                 height: 260,
@@ -147,7 +144,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (_) => BlogDetailScreen(product: p),
+                            builder: (_) => ProductDetailPage(product: p),
                           ),
                         );
                       },
@@ -165,17 +162,12 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
 
             const SliverToBoxAdapter(child: SizedBox(height: 22)),
-
-            // CATEGORIES
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: const Text(
                   'Categories',
-                  style: TextStyle(
-                    fontSize: 16.5,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w600),
                 ),
               ),
             ),
@@ -197,8 +189,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
 
             const SliverToBoxAdapter(child: SizedBox(height: 20)),
-
-            // FEATURED SECTION (versi benar)
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -228,19 +218,26 @@ class _HomeScreenState extends State<HomeScreen> {
 
             SliverList(
               delegate: SliverChildListDelegate([
-                _featuredItem(
-                  imagePath: 'assets/images/featured_1.jpg',
-                  name: 'Hot Creamy Cappuccino Latte Ombe',
-                  price: 12.6,
-                  points: 50,
+                Column(
+                  children: featuredProducts.map((product) {
+                    return GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => ProductDetailPage(product: product),
+                          ),
+                        );
+                      },
+                      child: _featuredItem(
+                        imagePath: product.imagePath,
+                        name: product.name,
+                        price: product.price,
+                        points: product.name.contains('Cappuccino') ? 50 : 45,
+                      ),
+                    );
+                  }).toList(),
                 ),
-                _featuredItem(
-                  imagePath: 'assets/images/featured_2.jpg',
-                  name: 'Creamy Mocha Ome Coffee',
-                  price: 12.6,
-                  points: 50,
-                ),
-                const SizedBox(height: 30),
               ]),
             ),
           ],
@@ -248,59 +245,99 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
-
-  // ===== DRAWER =====
   Drawer _buildDrawer(BuildContext context) {
     return Drawer(
+      backgroundColor: Colors.white,
       child: Column(
         children: [
-          const DrawerHeader(
-            decoration: BoxDecoration(color: kGreen),
-            child: Align(
-              alignment: Alignment.bottomLeft,
-              child: Text(
-                'Ombe Coffee',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                ),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+              child: Row(
+                children: [
+                  Image.asset(
+                    'assets/images/coffee_logo.png',
+                    width: 70,
+                    height: 70,
+                  ),
+                  const SizedBox(width: 12),
+                  const Text(
+                    'Ombe',
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.black87,
+                    ),
+                  ),
+                  const Spacer(),
+                  IconButton(
+                    icon: const Icon(Icons.close, color: Colors.grey),
+                    onPressed: () => Navigator.pop(context),
+                  ),
+                ],
               ),
             ),
           ),
-          ListTile(
-            leading: const Icon(Icons.home_outlined),
-            title: const Text('Home'),
-            onTap: () => Navigator.pop(context),
-          ),
-          ListTile(
-            leading: const Icon(Icons.shopping_bag_outlined),
-            title: const Text('My Orders'),
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const MyOrdersScreen()),
-              );
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.local_cafe_outlined),
-            title: const Text('Products'),
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const ProductScreen()),
-              );
-            },
+          Expanded( 
+            child: ListView(
+              children: [
+                _drawerItem(
+                  Icons.home_outlined,
+                  'Home',
+                  color: kGreen,
+                  onTap: () {
+                    Navigator.pop(context);
+                  },
+                ),
+                _drawerItem(
+                  Icons.shopping_bag,
+                  'My Order',
+                  onTap: () {
+                    Navigator.pop(context);
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) =>  MyOrdersScreen()),
+                    );
+                  },
+                ),
+                _drawerItem(Icons.description, 'Blog'),
+                _drawerItem(Icons.description_outlined, 'Blog Detail'),
+                _drawerItem(Icons.favorite_border, 'Wishlist'),
+                _drawerItem(Icons.notifications_none, 'Notifications (2)'),
+                _drawerItem(Icons.location_on_outlined, 'Store Locations'),
+                _drawerItem(Icons.local_shipping_outlined, 'Delivery Tracking'),
+                _drawerItem(Icons.card_giftcard, 'Rewards'),
+                _drawerItem(Icons.person_outline, 'Profile'),
+                _drawerItem(Icons.star_border, 'Order Review'),
+                _drawerItem(Icons.message_outlined, 'Message'),
+                _drawerItem(Icons.grid_view_outlined, 'Elements'),
+                _drawerItem(Icons.settings_outlined, 'Setting'),
+                const Divider(),
+                _drawerItem(
+                  Icons.power_settings_new,
+                  'Logout',
+                  color: Colors.red,
+                ),
+              ],
+            ),
           ),
         ],
       ),
     );
   }
 
-  // ===== HERO PRODUCT CARD =====
+  Widget _drawerItem(
+    IconData icon,
+    String title, {
+    VoidCallback? onTap,
+    Color color = Colors.black87,
+  }) {
+    return ListTile(
+      leading: Icon(icon, color: color),
+      title: Text(title, style: TextStyle(fontSize: 15, color: color)),
+      onTap: onTap,
+    );
+  }
   Widget _heroProductCard({
     required String title,
     required double price,
@@ -308,85 +345,80 @@ class _HomeScreenState extends State<HomeScreen> {
     required String imagePath,
     bool isFirst = false,
   }) {
+    const double cardWidth = 195.0;
+    const double cardHeight = 240.0;
+
     return Container(
-      width: 195,
-      margin: EdgeInsets.only(right: 14, left: isFirst ? 0 : 0),
+      width: cardWidth,
+      margin: const EdgeInsets.only(right: 14),
       child: Stack(
         clipBehavior: Clip.none,
         children: [
           Container(
-            height: 240,
+            height: cardHeight,
             decoration: BoxDecoration(
               color: kGreen,
               borderRadius: BorderRadius.circular(28),
             ),
-            padding: const EdgeInsets.fromLTRB(14, 44, 14, 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Spacer(),
-                Text(
-                  title,
-                  maxLines: 2,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
-                    height: 1.2,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+          ),
+          Positioned(
+            top: -40,
+            left: 10,
+            right: 10,
+            child: Image.asset(imagePath, width: 180, fit: BoxFit.contain),
+          ),
+          Positioned.fill(
+            child: Align(
+              alignment: Alignment.bottomLeft,
+              child: Padding(
+                padding: const EdgeInsets.all(18.0),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '\$ ${price.toStringAsFixed(1)}',
+                      title,
+                      maxLines: 2,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 21,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                        height: 1.2,
                       ),
                     ),
-                    const SizedBox(width: 6),
-                    Text(
-                      '\$ ${oldPrice.toStringAsFixed(1)}',
-                      style: const TextStyle(
-                        color: Colors.white70,
-                        decoration: TextDecoration.lineThrough,
-                        fontSize: 12.5,
-                      ),
+                    const SizedBox(height: 10),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text(
+                          '\$${price.toStringAsFixed(1)}',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 21,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          '\$${oldPrice.toStringAsFixed(1)}',
+                          style: const TextStyle(
+                            color: Colors.white70,
+                            decoration: TextDecoration.lineThrough,
+                            fontSize: 12.5,
+                          ),
+                        ),
+                      ],
                     ),
+                    const SizedBox(height: 14),
                   ],
                 ),
-              ],
-            ),
-          ),
-          Positioned(
-            left: 45,
-            top: 115,
-            child: Container(
-              width: 105,
-              height: 34,
-              decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.12),
-                borderRadius: BorderRadius.circular(999),
               ),
-            ),
-          ),
-          Positioned(
-            left: 18,
-            top: -28,
-            child: Image.asset(
-              imagePath,
-              width: 150,
-              fit: BoxFit.contain,
             ),
           ),
         ],
       ),
     );
   }
-
-  // ===== CATEGORY CARD =====
   Widget _categoryCard(Category c) {
     return Container(
       width: 155,
@@ -437,8 +469,6 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
-
-  // ===== FEATURED ITEM (portrait + bintang tengah) =====
   Widget _featuredItem({
     required String imagePath,
     required String name,
@@ -462,7 +492,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   fit: BoxFit.cover,
                 ),
               ),
-              // bintang di tengah bawah
               Positioned(
                 bottom: -8,
                 left: 0,
@@ -470,7 +499,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Center(
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 8, vertical: 3),
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFFF4A259),
                       borderRadius: BorderRadius.circular(12),
@@ -480,11 +511,14 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: const [
                         Icon(Icons.star, color: Colors.white, size: 12),
                         SizedBox(width: 2),
-                        Text('3.8',
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600)),
+                        Text(
+                          '3.8',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -536,7 +570,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-// ===== MENU ICON CUSTOM =====
 class _OmbeMenuIcon extends StatelessWidget {
   const _OmbeMenuIcon();
 
@@ -547,11 +580,32 @@ class _OmbeMenuIcon extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        Container(width: 20, height: 3, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(99))),
+        Container(
+          width: 20,
+          height: 3,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(99),
+          ),
+        ),
         const SizedBox(height: 4),
-        Container(width: 12, height: 3, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(99))),
+        Container(
+          width: 12,
+          height: 3,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(99),
+          ),
+        ),
         const SizedBox(height: 4),
-        Container(width: 24, height: 3, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(99))),
+        Container(
+          width: 24,
+          height: 3,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(99),
+          ),
+        ),
       ],
     );
   }

@@ -49,7 +49,6 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            // ====== BAGIAN SLIDE ======
             Expanded(
               child: PageView.builder(
                 controller: _pageController,

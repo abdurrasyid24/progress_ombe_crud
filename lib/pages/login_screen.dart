@@ -10,7 +10,6 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  // 0 = choose method, 1 = sign in, 2 = forget password
   int _page = 0;
 
   final _emailC = TextEditingController(text: 'info@example.com');
@@ -195,7 +194,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   onPressed: () {
                     Navigator.pushReplacement(
                       context,
-                      MaterialPageRoute(builder: (_) => const HomeScreen()),
+                      MaterialPageRoute(builder: (_) => HomeScreen()),
                     );
                   },
                   style: ElevatedButton.styleFrom(
