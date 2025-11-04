@@ -55,7 +55,7 @@ class _ShippingAddressPageState extends State<ShippingAddressPage> {
             Row(
               children: [
                 SizedBox(
-                  width: 20, // Atur ukuran agar lebih rapi
+                  width: 20,
                   height: 20,
                   child: Checkbox(
                     value: saveAddress,
@@ -299,7 +299,7 @@ class _ShippingAddressPageState extends State<ShippingAddressPage> {
             ),
             SizedBox(width: 8),
             Icon(
-              Icons.arrow_forward_ios_sharp, // Ikon panah
+              Icons.arrow_forward_ios_sharp,
               size: 16,
               color: Colors.white,
             ),
