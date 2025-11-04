@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ombe/pages/my_orders_screen.dart';
+import 'package:ombe/widgets/home_navbar.dart';
 import '../models/product_model.dart';
 import '../models/category_model.dart';
 import 'product_detail_pages.dart';
@@ -20,7 +21,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      drawer: _buildDrawer(context),
+      drawer: HomeNavbar(),
       body: SafeArea(
         child: CustomScrollView(
           clipBehavior: Clip.none,
@@ -265,94 +266,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
       ),
-    );
-  }
-
-  Drawer _buildDrawer(BuildContext context) {
-    return Drawer(
-      backgroundColor: Colors.white,
-      child: Column(
-        children: [
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
-              child: Row(
-                children: [
-                  Image.asset(
-                    'assets/images/coffee_logo.png',
-                    width: 70,
-                    height: 70,
-                  ),
-                  const SizedBox(width: 12),
-                  const Text(
-                    'Ombe',
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.black87,
-                    ),
-                  ),
-                  const Spacer(),
-                  IconButton(
-                    icon: const Icon(Icons.close, color: Colors.grey),
-                    onPressed: () => Navigator.pop(context),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          Expanded(
-            child: ListView(
-              children: [
-                _drawerItem(
-                  Icons.home_outlined,
-                  'Home',
-                  color: kGreen,
-                  onTap: () {
-                    Navigator.pop(context);
-                  },
-                ),
-                _drawerItem(
-                  Icons.shopping_bag,
-                  'My Order',
-                  onTap: () {
-                    Navigator.pop(context);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => MyOrdersScreen()),
-                    );
-                  },
-                ),
-                _drawerItem(Icons.description, 'Blog'),
-                _drawerItem(Icons.favorite_border, 'Wishlist'),
-                _drawerItem(Icons.notifications_none, 'Notifications (2)'),
-                _drawerItem(Icons.location_on_outlined, 'Store Locations'),
-                _drawerItem(Icons.card_giftcard, 'Rewards'),
-                _drawerItem(Icons.person_outline, 'Profile'),
-                const Divider(),
-                _drawerItem(
-                  Icons.power_settings_new,
-                  'Logout',
-                  color: Colors.red,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _drawerItem(
-    IconData icon,
-    String title, {
-    VoidCallback? onTap,
-    Color color = Colors.black87,
-  }) {
-    return ListTile(
-      leading: Icon(icon, color: color),
-      title: Text(title, style: TextStyle(fontSize: 15, color: color)),
-      onTap: onTap,
     );
   }
 

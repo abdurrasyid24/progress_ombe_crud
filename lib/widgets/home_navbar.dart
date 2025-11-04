@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ombe/pages/my_orders_screen.dart';
 
 class HomeNavbar extends StatelessWidget {
   const HomeNavbar({super.key});
@@ -11,123 +12,124 @@ class HomeNavbar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Drawer(
       backgroundColor: Colors.white,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 14, 12, 10),
+      child: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 12, 8, 12),
               child: Row(
                 children: [
-                  Stack(
-                    children: [
-                      Container(
-                        width: 44,
-                        height: 44,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFEFF4F1),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        alignment: Alignment.center,
-                        child: const Icon(
-                          Icons.coffee,
-                          color: kGreen,
-                          size: 24,
-                        ),
-                      ),
-                      Positioned(
-                        left: 6,
-                        bottom: -2,
-                        child: Container(
-                          width: 24,
-                          height: 3,
-                          color: const Color(0xFFE7C76A),
-                        ),
-                      ),
-                    ],
+                  Image.asset(
+                    'assets/images/coffee_logo.png',
+                    width: 60,
+                    height: 60,
                   ),
                   const SizedBox(width: 12),
                   const Text(
                     'Ombe',
                     style: TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.w800,
-                      color: Colors.black,
-                      letterSpacing: 0.2,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.black87,
                     ),
                   ),
                   const Spacer(),
                   IconButton(
-                    icon: const Icon(
-                      Icons.close,
-                      size: 26,
-                      color: Colors.black54,
-                    ),
+                    icon: const Icon(Icons.close, color: Colors.grey),
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],
               ),
             ),
-          ),
-          const SizedBox(height: 8),
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              children: const [
-                _NavItem(
-                  icon: Icons.home_outlined,
-                  title: 'Home',
-                  active: true,
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const _NavItem(
+                      icon: Icons.home_outlined,
+                      title: 'Home',
+                      active: true,
+                    ),
+                    _NavItem(
+                      icon: Icons.shopping_bag_outlined,
+                      title: 'My Order',
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const MyOrdersScreen(),
+                          ),
+                        );
+                      },
+                    ),
+                    const _NavItem(
+                        icon: Icons.description_outlined, title: 'Blog'),
+                    const _NavItem(
+                      icon: Icons.article_outlined,
+                      title: 'Blog Detail',
+                    ),
+                    const _NavItem(
+                        icon: Icons.favorite_border, title: 'Wishlist'),
+                    const _NavItem(
+                      icon: Icons.notifications_none,
+                      title: 'Notifications (2)',
+                    ),
+                    const _NavItem(
+                      icon: Icons.location_on_outlined,
+                      title: 'Store Locations',
+                    ),
+                    const _NavItem(
+                      icon: Icons.access_time,
+                      title: 'Delivery Tracking',
+                    ),
+                    const _NavItem(
+                      icon: Icons.store_mall_directory_outlined,
+                      title: 'Rewards',
+                    ),
+                    const _NavItem(
+                        icon: Icons.person_outline, title: 'Profile'),
+                    const _NavItem(
+                        icon: Icons.star_border, title: 'Order Review'),
+                    const _NavItem(
+                        icon: Icons.message_outlined, title: 'Message'),
+                    const _NavItem(
+                        icon: Icons.grid_view_outlined, title: 'Elements'),
+                    const _NavItem(
+                        icon: Icons.settings_outlined, title: 'Setting'),
+                  ],
                 ),
-                _NavItem(icon: Icons.shopping_bag_outlined, title: 'My Order'),
-                _NavItem(icon: Icons.description_outlined, title: 'Blog'),
-                _NavItem(icon: Icons.article_outlined, title: 'Blog Detail'),
-                _NavItem(icon: Icons.favorite_border, title: 'Wishlist'),
-                _NavItem(
-                  icon: Icons.notifications_none,
-                  title: 'Notifications (2)',
-                ),
-                _NavItem(
-                  icon: Icons.location_on_outlined,
-                  title: 'Store Locations',
-                ),
-                _NavItem(icon: Icons.access_time, title: 'Delivery Tracking'),
-                _NavItem(
-                  icon: Icons.store_mall_directory_outlined,
-                  title: 'Rewards',
-                ),
-                _NavItem(icon: Icons.person_outline, title: 'Profile'),
-                _NavItem(icon: Icons.star_border, title: 'Order Review'),
-                _NavItem(icon: Icons.message_outlined, title: 'Message'),
-                _NavItem(icon: Icons.grid_view_outlined, title: 'Elements'),
-                _NavItem(icon: Icons.settings_outlined, title: 'Setting'),
-              ],
+              ),
             ),
-          ),
-          const Divider(height: 1, color: kSoftGrey),
-          const _NavItem(
-            icon: Icons.power_settings_new,
-            title: 'Logout',
-            color: Colors.red,
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 8, 0, 24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
-                Text(
-                  'Ombe Coffee App',
-                  style: TextStyle(color: kGrey, fontWeight: FontWeight.w600),
-                ),
-                SizedBox(height: 4),
-                Text(
-                  'App Version 1.3',
-                  style: TextStyle(color: Color(0xFFCBD0D5), fontSize: 12),
-                ),
-              ],
+            const Divider(height: 1, color: HomeNavbar.kSoftGrey),
+            const _NavItem(
+              icon: Icons.power_settings_new,
+              title: 'Logout',
+              color: Colors.red,
             ),
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 0, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: const [
+                  Text(
+                    'Ombe Coffee App',
+                    style: TextStyle(
+                      color: HomeNavbar.kGrey,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  SizedBox(height: 4),
+                  Text(
+                    'App Version 1.3',
+                    style: TextStyle(color: Color(0xFFCBD0D5), fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -138,13 +140,14 @@ class _NavItem extends StatelessWidget {
   final String title;
   final bool active;
   final Color? color;
+  final VoidCallback? onTap;
 
   const _NavItem({
-    super.key,
     required this.icon,
     required this.title,
     this.active = false,
     this.color,
+    this.onTap,
   });
 
   static const kGreen = Color(0xFF1E6B4C);
@@ -168,7 +171,7 @@ class _NavItem extends StatelessWidget {
           fontWeight: active ? FontWeight.w700 : FontWeight.w500,
         ),
       ),
-      onTap: () {},
+      onTap: onTap,
     );
   }
 }

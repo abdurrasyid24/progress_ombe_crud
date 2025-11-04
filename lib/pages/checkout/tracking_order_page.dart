@@ -13,9 +13,7 @@ class _TrackingOrderPageState extends State<TrackingOrderPage> {
   final MapController _mapController = MapController();
   final DraggableScrollableController _sheetController =
       DraggableScrollableController();
-
-  // Lokasi driver dan tujuan
-  final LatLng driverLocation = LatLng(-7.797068, 110.370529); // Yogyakarta
+  final LatLng driverLocation = LatLng(-7.797068, 110.370529); 
   final LatLng destination = LatLng(-7.803244, 110.378181);
 
   @override
@@ -43,7 +41,6 @@ class _TrackingOrderPageState extends State<TrackingOrderPage> {
       ),
       body: Stack(
         children: [
-          // 🗺️ Peta
           FlutterMap(
             mapController: _mapController,
             options: MapOptions(
@@ -91,8 +88,6 @@ class _TrackingOrderPageState extends State<TrackingOrderPage> {
               ),
             ],
           ),
-
-          // 🕒 Card Estimasi Waktu
           Positioned(
             top: 20,
             left: 0,
@@ -138,8 +133,6 @@ class _TrackingOrderPageState extends State<TrackingOrderPage> {
               ),
             ),
           ),
-
-          // 📍 Tombol Zoom ke Lokasi Driver
           Positioned(
             bottom: 420,
             right: 16,
@@ -152,8 +145,6 @@ class _TrackingOrderPageState extends State<TrackingOrderPage> {
               child: const Icon(Icons.my_location, color: Color(0xFF1E6B4C)),
             ),
           ),
-
-          // 🚗 Bottom Sheet (putih penuh)
           DraggableScrollableSheet(
             controller: _sheetController,
             initialChildSize: 0.45,
@@ -222,8 +213,6 @@ class _TrackingOrderPageState extends State<TrackingOrderPage> {
                         ),
                       ),
                     ),
-
-                    // Bagian putih bawah penuh
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.fromLTRB(20, 24, 20, 40),
@@ -245,8 +234,6 @@ class _TrackingOrderPageState extends State<TrackingOrderPage> {
                             ),
                           ),
                           const SizedBox(height: 16),
-
-                          // Lokasi Tujuan
                           _buildLocationRow(
                             icon: Icons.store,
                             title: 'Ombe Coffee Shop',

@@ -283,8 +283,6 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                   ),
 
                   const SizedBox(height: 20),
-
-                  // CATATAN ABU MUDA (tepat di atas tombol)
                   const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 22),
                     child: Text(
@@ -358,8 +356,6 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
     );
   }
 }
-
-// thumb slider dua lingkaran
 class _OmbeThumb extends SliderComponentShape {
   @override
   Size getPreferredSize(bool isEnabled, bool isDiscrete) => const Size(32, 32);

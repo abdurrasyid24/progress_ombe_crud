@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:ombe/pages/checkout/payment_method_page.dart';
+import 'package:ombe/pages/checkout/tracking_order_page.dart';
+import 'package:ombe/pages/order_detail_page.dart';
 import '../models/order_model.dart';
 
 class MyOrdersScreen extends StatefulWidget {
@@ -58,7 +59,10 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
                   children: [
                     // Header: Logo Ombe + tombol close
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 16,
+                      ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -77,9 +81,12 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
                             ],
                           ),
                           IconButton(
-                            icon: const Icon(Icons.close, color: Colors.black87),
+                            icon: const Icon(
+                              Icons.close,
+                              color: Colors.black87,
+                            ),
                             onPressed: () => Navigator.of(context).pop(),
-                          )
+                          ),
                         ],
                       ),
                     ),
@@ -90,20 +97,72 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
                       child: ListView(
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         children: [
-                          _buildMenuItem(icon: Icons.home_outlined, label: 'Home'),
-                          _buildMenuItem(icon: Icons.shopping_bag_outlined, label: 'My Order'),
-                          _buildMenuItem(icon: Icons.menu_book_outlined, label: 'Blog'),
-                          _buildMenuItem(icon: Icons.article_outlined, label: 'Blog Detail'),
-                          _buildMenuItem(icon: Icons.favorite_border, label: 'Wishlist', isDisabled: true),
-                          _buildMenuItem(icon: Icons.notifications_none, label: 'Notifications (2)', isDisabled: true),
-                          _buildMenuItem(icon: Icons.store_mall_directory_outlined, label: 'Store Locations', isDisabled: true),
-                          _buildMenuItem(icon: Icons.local_shipping_outlined, label: 'Delivery Tracking', isDisabled: true),
-                          _buildMenuItem(icon: Icons.card_giftcard_outlined, label: 'Rewards', isDisabled: true),
-                          _buildMenuItem(icon: Icons.person_outline, label: 'Profile', isDisabled: true),
-                          _buildMenuItem(icon: Icons.star_border, label: 'Order Review', isDisabled: true),
-                          _buildMenuItem(icon: Icons.message_outlined, label: 'Message', isDisabled: true),
-                          _buildMenuItem(icon: Icons.grid_view_outlined, label: 'Elements', isDisabled: true),
-                          _buildMenuItem(icon: Icons.settings_outlined, label: 'Setting', isDisabled: true),
+                          _buildMenuItem(
+                            icon: Icons.home_outlined,
+                            label: 'Home',
+                          ),
+                          _buildMenuItem(
+                            icon: Icons.shopping_bag_outlined,
+                            label: 'My Order',
+                          ),
+                          _buildMenuItem(
+                            icon: Icons.menu_book_outlined,
+                            label: 'Blog',
+                          ),
+                          _buildMenuItem(
+                            icon: Icons.article_outlined,
+                            label: 'Blog Detail',
+                          ),
+                          _buildMenuItem(
+                            icon: Icons.favorite_border,
+                            label: 'Wishlist',
+                            isDisabled: true,
+                          ),
+                          _buildMenuItem(
+                            icon: Icons.notifications_none,
+                            label: 'Notifications (2)',
+                            isDisabled: true,
+                          ),
+                          _buildMenuItem(
+                            icon: Icons.store_mall_directory_outlined,
+                            label: 'Store Locations',
+                            isDisabled: true,
+                          ),
+                          _buildMenuItem(
+                            icon: Icons.local_shipping_outlined,
+                            label: 'Delivery Tracking',
+                            isDisabled: true,
+                          ),
+                          _buildMenuItem(
+                            icon: Icons.card_giftcard_outlined,
+                            label: 'Rewards',
+                            isDisabled: true,
+                          ),
+                          _buildMenuItem(
+                            icon: Icons.person_outline,
+                            label: 'Profile',
+                            isDisabled: true,
+                          ),
+                          _buildMenuItem(
+                            icon: Icons.star_border,
+                            label: 'Order Review',
+                            isDisabled: true,
+                          ),
+                          _buildMenuItem(
+                            icon: Icons.message_outlined,
+                            label: 'Message',
+                            isDisabled: true,
+                          ),
+                          _buildMenuItem(
+                            icon: Icons.grid_view_outlined,
+                            label: 'Elements',
+                            isDisabled: true,
+                          ),
+                          _buildMenuItem(
+                            icon: Icons.settings_outlined,
+                            label: 'Setting',
+                            isDisabled: true,
+                          ),
 
                           const Divider(),
 
@@ -125,7 +184,10 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
                             padding: EdgeInsets.symmetric(horizontal: 20),
                             child: Text(
                               'Ombe Coffee App\nApp version 1.2',
-                              style: TextStyle(fontSize: 12, color: Colors.black54),
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.black54,
+                              ),
                             ),
                           ),
                           const SizedBox(height: 20),
@@ -163,11 +225,13 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
     return ListTile(
       enabled: !isDisabled,
       leading: Icon(icon, color: iconColor.withOpacity(isDisabled ? 0.4 : 1)),
-      title: Text(label,
-          style: TextStyle(
-            color: textColor.withOpacity(isDisabled ? 0.4 : 1),
-            fontSize: 16,
-          )),
+      title: Text(
+        label,
+        style: TextStyle(
+          color: textColor.withOpacity(isDisabled ? 0.4 : 1),
+          fontSize: 16,
+        ),
+      ),
       onTap: isDisabled ? null : onTap ?? () => Navigator.of(context).pop(),
       dense: true,
       contentPadding: const EdgeInsets.symmetric(horizontal: 20),
@@ -221,8 +285,10 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
                       onChanged: (_) => setState(() {}),
                       decoration: const InputDecoration(
                         hintText: 'Search Order ID or Product',
-                        hintStyle:
-                            TextStyle(color: Colors.black38, fontSize: 15),
+                        hintStyle: TextStyle(
+                          color: Colors.black38,
+                          fontSize: 15,
+                        ),
                         border: InputBorder.none,
                         isCollapsed: true,
                       ),
@@ -254,65 +320,73 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
               itemCount: filteredOrders.length,
               itemBuilder: (context, index) {
                 final order = filteredOrders[index];
-                return Container(
-                  margin: const EdgeInsets.only(bottom: 22),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(14),
-                        child: Image.asset(
-                          _getProductImage(order.productName),
-                          width: 80,
-                          height: 80,
-                          fit: BoxFit.cover,
-                        ),
+                return GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => OrderDetailPage(order: order),
                       ),
-                      const SizedBox(width: 18),
-
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              order.productName,
-                              style: const TextStyle(
-                                fontSize: 16.5,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.black,
-                              ),
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              '\$${order.price.toStringAsFixed(1)}',
-                              style: const TextStyle(
-                                fontSize: 15,
-                                color: Colors.black45,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        child: Text(
-                          '${order.quantity}x',
-                          style: const TextStyle(
-                            fontSize: 16,
-                            color: Colors.black54,
+                    );
+                  },
+                  child: Container(
+                    margin: const EdgeInsets.only(bottom: 22),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(14),
+                          child: Image.asset(
+                            _getProductImage(order.productName),
+                            width: 80,
+                            height: 80,
+                            fit: BoxFit.cover,
                           ),
                         ),
-                      ),
-                      Text(
-                        '\$${(order.price * order.quantity).toStringAsFixed(1)}',
-                        style: const TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w700,
-                          color: kGreen,
+                        const SizedBox(width: 18),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                order.productName,
+                                style: const TextStyle(
+                                  fontSize: 16.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.black,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                '\$${order.price.toStringAsFixed(1)}',
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  color: Colors.black45,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: Text(
+                            '${order.quantity}x',
+                            style: const TextStyle(
+                              fontSize: 16,
+                              color: Colors.black54,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          '\$${(order.price * order.quantity).toStringAsFixed(1)}',
+                          style: const TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                            color: kGreen,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 );
               },
@@ -321,7 +395,8 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
         ],
       ),
 
-      bottomSheet: Padding(
+      bottomSheet: Container(
+        color: Colors.white, // ✅ background luar tombol jadi putih
         padding: const EdgeInsets.fromLTRB(20, 10, 20, 28),
         child: SizedBox(
           height: 60,
@@ -330,9 +405,7 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (_) => PaymentMethodPage()
-                ),
+                MaterialPageRoute(builder: (_) => const TrackingOrderPage()),
               );
             },
             style: ElevatedButton.styleFrom(

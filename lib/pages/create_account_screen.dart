@@ -18,7 +18,6 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   static const double _maxWidth = 392;
 
   void _createAccount() {
-    // kembali ke halaman login
     Navigator.pop(context);
   }
 
@@ -255,7 +254,6 @@ class _TopLogoCentered extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        // Logo lebih besar
         Image.asset('assets/images/coffee_logo.png', height: 90),
         const SizedBox(width: 14),
         const Text(

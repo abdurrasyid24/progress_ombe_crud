@@ -42,8 +42,6 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
   }
-
-  // ========================== PAGE 0 ==========================
   Widget _buildChoose() {
     return SingleChildScrollView(
       key: const ValueKey('choose'),
@@ -194,7 +192,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   onPressed: () {
                     Navigator.pushReplacement(
                       context,
-                      MaterialPageRoute(builder: (_) => HomeScreen()),
+                      MaterialPageRoute(builder: (_) => const HomeScreen()),
                     );
                   },
                   style: ElevatedButton.styleFrom(
@@ -281,8 +279,6 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
   }
-
-  // ========================== PAGE 2 ==========================
   Widget _buildForgot() {
     return Align(
       alignment: Alignment.topCenter,
@@ -400,9 +396,6 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 }
-
-// ========================== COMPONENTS ==========================
-
 class _CenterLogo extends StatelessWidget {
   const _CenterLogo();
 
