@@ -3,6 +3,7 @@ import 'package:ombe/pages/my_orders_screen.dart';
 import '../models/product_model.dart';
 import '../models/category_model.dart';
 import 'product_detail_pages.dart';
+import 'products_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -95,7 +96,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
             ),
-
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -127,7 +127,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
             ),
-
             const SliverToBoxAdapter(child: SizedBox(height: 60)),
             SliverToBoxAdapter(
               child: SizedBox(
@@ -160,12 +159,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
             ),
-
             const SliverToBoxAdapter(child: SizedBox(height: 22)),
-            SliverToBoxAdapter(
+            const SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: const Text(
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                child: Text(
                   'Categories',
                   style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w600),
                 ),
@@ -182,32 +180,57 @@ class _HomeScreenState extends State<HomeScreen> {
                   separatorBuilder: (_, __) => const SizedBox(width: 12),
                   itemBuilder: (context, index) {
                     final c = dummyCategories[index];
-                    return _categoryCard(c);
+                    return GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => ProductsScreen(
+                              initialCategory: c.label,
+                              products: featuredProducts,
+                            ),
+                          ),
+                        );
+                      },
+                      child: _categoryCard(c),
+                    );
                   },
                 ),
               ),
             ),
-
             const SliverToBoxAdapter(child: SizedBox(height: 20)),
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Row(
-                  children: const [
-                    Text(
+                  children: [
+                    const Text(
                       'Featured Beverages',
                       style: TextStyle(
                         fontSize: 16.5,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    Spacer(),
-                    Text(
-                      'More',
-                      style: TextStyle(
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.w500,
-                        color: kGreen,
+                    const Spacer(),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => ProductsScreen(
+                              initialCategory: 'Beverages',
+                              products: featuredProducts,
+                            ),
+                          ),
+                        );
+                      },
+                      child: const Text(
+                        'More',
+                        style: TextStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w500,
+                          color: kGreen,
+                        ),
                       ),
                     ),
                   ],
@@ -215,7 +238,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 14)),
-
             SliverList(
               delegate: SliverChildListDelegate([
                 Column(
@@ -245,6 +267,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
+
   Drawer _buildDrawer(BuildContext context) {
     return Drawer(
       backgroundColor: Colors.white,
@@ -278,7 +301,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ),
-          Expanded( 
+          Expanded(
             child: ListView(
               children: [
                 _drawerItem(
@@ -296,22 +319,16 @@ class _HomeScreenState extends State<HomeScreen> {
                     Navigator.pop(context);
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (_) =>  MyOrdersScreen()),
+                      MaterialPageRoute(builder: (_) => MyOrdersScreen()),
                     );
                   },
                 ),
                 _drawerItem(Icons.description, 'Blog'),
-                _drawerItem(Icons.description_outlined, 'Blog Detail'),
                 _drawerItem(Icons.favorite_border, 'Wishlist'),
                 _drawerItem(Icons.notifications_none, 'Notifications (2)'),
                 _drawerItem(Icons.location_on_outlined, 'Store Locations'),
-                _drawerItem(Icons.local_shipping_outlined, 'Delivery Tracking'),
                 _drawerItem(Icons.card_giftcard, 'Rewards'),
                 _drawerItem(Icons.person_outline, 'Profile'),
-                _drawerItem(Icons.star_border, 'Order Review'),
-                _drawerItem(Icons.message_outlined, 'Message'),
-                _drawerItem(Icons.grid_view_outlined, 'Elements'),
-                _drawerItem(Icons.settings_outlined, 'Setting'),
                 const Divider(),
                 _drawerItem(
                   Icons.power_settings_new,
@@ -338,6 +355,7 @@ class _HomeScreenState extends State<HomeScreen> {
       onTap: onTap,
     );
   }
+
   Widget _heroProductCard({
     required String title,
     required double price,
@@ -409,7 +427,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 14),
                   ],
                 ),
               ),
@@ -419,6 +436,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
+
   Widget _categoryCard(Category c) {
     return Container(
       width: 155,
@@ -469,6 +487,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
+
   Widget _featuredItem({
     required String imagePath,
     required String name,
