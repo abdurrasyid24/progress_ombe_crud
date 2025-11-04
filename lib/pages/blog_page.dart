@@ -190,7 +190,6 @@ class _PostCard extends StatelessWidget {
   final String subtitle;
 
   const _PostCard({
-    super.key,
     required this.imagePath,
     required this.title,
     required this.subtitle,

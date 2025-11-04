@@ -56,8 +56,6 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                       ),
                     ),
                     const SizedBox(height: 28),
-
-                    // ===== Username =====
                     const Text(
                       'Username',
                       style: TextStyle(fontSize: 14, color: Color(0xFF9E9E9E)),
@@ -123,8 +121,6 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     ),
 
                     const SizedBox(height: 22),
-
-                    // ===== Password =====
                     const Text(
                       'Password',
                       style: TextStyle(fontSize: 14, color: Color(0xFF9E9E9E)),
@@ -171,8 +167,6 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     ),
 
                     const SizedBox(height: 34),
-
-                    // ===== Button =====
                     SizedBox(
                       width: double.infinity,
                       height: 58,
@@ -198,8 +192,6 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     ),
 
                     const SizedBox(height: 20),
-
-                    // ===== Terms =====
                     Center(
                       child: RichText(
                         textAlign: TextAlign.center,
@@ -245,7 +237,6 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   }
 }
 
-// Header logo tanpa garis kuning, lebih besar dan proporsional
 class _TopLogoCentered extends StatelessWidget {
   const _TopLogoCentered();
 

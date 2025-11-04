@@ -1,4 +1,3 @@
-// lib/pages/massage_page.dart
 import 'package:flutter/material.dart';
 
 class MassagePage extends StatefulWidget {
@@ -10,8 +9,6 @@ class MassagePage extends StatefulWidget {
 
 class _MassagePageState extends State<MassagePage> {
   static const kGreen = Color(0xFF1E6B4C);
-  static const kGrey = Color(0xFF9FA5B0);
-
   final TextEditingController _searchC = TextEditingController();
   final TextEditingController _inputC = TextEditingController();
 
@@ -385,7 +382,7 @@ class _Thread {
   final String avatar;
   final String preview;
   final String time;
-  final String status; // Read | Unread | Pending
+  final String status; 
   final bool online;
   final List<_Msg> messages;
 

@@ -108,8 +108,6 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
                           ),
 
                           SizedBox(height: h * 0.05),
-
-                          // indikator (lonjong kalau aktif)
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: List.generate(
@@ -137,8 +135,6 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
                 },
               ),
             ),
-
-            // ====== BUTTON BAWAH (tetap) ======
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
               child: SizedBox(

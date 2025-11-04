@@ -34,7 +34,6 @@ class OurStoresScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16.0),
         children: [
-          // 1. Search Bar
           TextField(
             decoration: InputDecoration(
               hintText: 'Search address',
@@ -56,27 +55,23 @@ class OurStoresScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 20),
-
-          // 2. Filter Chips
           Row(
             children: [
               _buildFilterChip(text: 'Near Me', active: true),
-              const SizedBox(width: 12,),
+              const SizedBox(width: 12),
               _buildFilterChip(text: 'Popular', active: false),
               const SizedBox(width: 12),
               _buildFilterChip(text: 'Top Rated', active: false),
             ],
           ),
           const SizedBox(height: 24),
-
-          // 3. Outlet Count
           Text.rich(
             TextSpan(
               text: 'We have ',
               style: const TextStyle(color: kTextGrey, fontSize: 16),
               children: [
                 TextSpan(
-                  text: '46 Outlets', 
+                  text: '46 Outlets',
                   style: const TextStyle(
                     color: Colors.black,
                     fontWeight: FontWeight.bold,
@@ -104,6 +99,7 @@ class OurStoresScreen extends StatelessWidget {
       ),
     );
   }
+
   Widget _buildFilterChip({required String text, bool active = false}) {
     return ChoiceChip(
       label: Text(text),
@@ -122,6 +118,7 @@ class OurStoresScreen extends StatelessWidget {
     );
   }
 }
+
 class _StoreCard extends StatelessWidget {
   final String imagePath;
   final String storeName;
@@ -140,10 +137,8 @@ class _StoreCard extends StatelessWidget {
     return Card(
       color: Colors.white,
       margin: const EdgeInsets.only(bottom: 16.0),
-      clipBehavior: Clip.antiAlias, 
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16.0),
-      ),
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.0)),
       elevation: 3,
       shadowColor: Colors.grey.withOpacity(0.2),
       child: Column(
@@ -160,8 +155,8 @@ class _StoreCard extends StatelessWidget {
                   height: 160,
                   color: Colors.grey[200],
                   child: const Center(
-                      child: Icon(Icons.storefront,
-                          color: Colors.grey, size: 50)),
+                    child: Icon(Icons.storefront, color: Colors.grey, size: 50),
+                  ),
                 ),
               ),
               Positioned(
@@ -184,8 +179,10 @@ class _StoreCard extends StatelessWidget {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(20.0),
                     ),
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
                   ),
                 ),
               ),
@@ -210,10 +207,7 @@ class _StoreCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       hours,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        color: kTextGrey,
-                      ),
+                      style: const TextStyle(fontSize: 14, color: kTextGrey),
                     ),
                   ],
                 ),

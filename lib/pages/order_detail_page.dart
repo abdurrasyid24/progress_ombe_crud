@@ -57,8 +57,6 @@ class OrderDetailPage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-
-            // Status
             Row(
               children: [
                 const Icon(Icons.local_shipping_outlined,

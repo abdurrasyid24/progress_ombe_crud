@@ -102,8 +102,6 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                           ),
                         ),
                       ),
-
-                      // CARD PUTIH
                       Container(
                         margin: const EdgeInsets.only(top: 150),
                         width: double.infinity,
@@ -118,7 +116,6 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            // Title
                             Text(
                               p.name,
                               style: const TextStyle(
@@ -136,8 +133,6 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                               ),
                             ),
                             const SizedBox(height: 22),
-
-                            // Slider ukuran
                             SliderTheme(
                               data: SliderTheme.of(context).copyWith(
                                 activeTrackColor: kGreen,

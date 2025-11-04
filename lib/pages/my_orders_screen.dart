@@ -37,8 +37,6 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
     }
     return orders;
   }
-
-  // Fungsi tampilkan popup side menu dari kiri persis dengan gambar Anda
   void _openLeftSidePopupMenu() {
     showGeneralDialog(
       context: context,
@@ -50,7 +48,7 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
           child: Align(
             alignment: Alignment.centerLeft,
             child: SizedBox(
-              width: MediaQuery.of(context).size.width * 0.75, // 75% layar
+              width: MediaQuery.of(context).size.width * 0.75, 
               height: MediaQuery.of(context).size.height,
               child: Material(
                 color: Colors.white,
@@ -173,7 +171,6 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
                             textColor: Colors.red,
                             onTap: () {
                               Navigator.of(context).pop();
-                              // Tambahkan aksi logout jika perlu
                             },
                           ),
 
@@ -267,7 +264,6 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
       ),
       body: Column(
         children: [
-          // Search bar
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 14, 20, 8),
             child: Container(
@@ -396,7 +392,7 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
       ),
 
       bottomSheet: Container(
-        color: Colors.white, // ✅ background luar tombol jadi putih
+        color: Colors.white,
         padding: const EdgeInsets.fromLTRB(20, 10, 20, 28),
         child: SizedBox(
           height: 60,

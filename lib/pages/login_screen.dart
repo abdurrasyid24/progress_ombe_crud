@@ -445,13 +445,12 @@ class _TopLogoCentered extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        // diperbesar lagi
         Image.asset('assets/images/coffee_logo.png', height: 72),
         const SizedBox(width: 14),
         const Text(
           'Ombe',
           style: TextStyle(
-            fontSize: 28, // naikin dikit biar imbang sama icon 72
+            fontSize: 28, 
             fontWeight: FontWeight.w700,
             color: Color(0xFF121212),
             letterSpacing: -0.5,

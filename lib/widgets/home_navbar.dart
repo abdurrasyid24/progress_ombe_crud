@@ -53,8 +53,6 @@ class HomeNavbar extends StatelessWidget {
                 ],
               ),
             ),
-
-            // Menu list
             Expanded(
               child: SingleChildScrollView(
                 child: Column(
@@ -227,8 +225,6 @@ class HomeNavbar extends StatelessWidget {
               title: 'Logout',
               color: Colors.red,
             ),
-
-            // Footer
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 0, 24),
               child: Column(

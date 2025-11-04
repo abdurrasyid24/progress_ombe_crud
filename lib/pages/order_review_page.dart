@@ -112,8 +112,6 @@ class _OrderReviewPageState extends State<OrderReviewPage> {
       ],
     );
   }
-
-  // Widget untuk bagian rating bintang
   Widget _buildRatingSection() {
     return Column(
       children: [
@@ -150,7 +148,6 @@ class _OrderReviewPageState extends State<OrderReviewPage> {
             int starNumber = index + 1;
             return IconButton(
               onPressed: () {
-                // Update state rating ketika bintang ditekan
                 setState(() {
                   _rating = starNumber.toDouble();
                 });
