@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:ombe/pages/massage_page.dart';
+import 'package:ombe/pages/my_orders_screen.dart';
+import 'package:ombe/pages/blog_page.dart';
+import 'package:ombe/pages/blog_detail_page.dart';
+import 'package:ombe/pages/notifications_page.dart';
+import 'package:ombe/pages/profile_page.dart';
 import 'package:ombe/pages/checkout/tracking_order_page.dart';
 import 'package:ombe/pages/my_orders_screen.dart';
 import 'package:ombe/pages/order_review_page.dart';
@@ -69,6 +75,19 @@ class HomeNavbar extends StatelessWidget {
                         );
                       },
                     ),
+                    _NavItem(
+                      icon: Icons.description_outlined,
+                      title: 'Blog',
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const BlogPage(),
+                          ),
+                        );
+                      },
+                    ),
+                    _NavItem(
                     const _NavItem(
                       icon: Icons.description_outlined,
                       title: 'Blog',
@@ -76,7 +95,25 @@ class HomeNavbar extends StatelessWidget {
                     const _NavItem(
                       icon: Icons.article_outlined,
                       title: 'Blog Detail',
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const BlogDetailPage(
+                              title: "Nature's Ingredients",
+                              imagePath: 'assets/images/blog_1.jpg',
+                              content:
+                                  'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.',
+                            ),
+                          ),
+                        );
+                      },
                     ),
+                    const _NavItem(
+                      icon: Icons.favorite_border,
+                      title: 'Wishlist',
+                    ),
+                    _NavItem(
                     _NavItem(
                       icon: Icons.favorite_border,
                       title: 'Wishlist',
@@ -93,6 +130,14 @@ class HomeNavbar extends StatelessWidget {
                     const _NavItem(
                       icon: Icons.notifications_none,
                       title: 'Notifications (2)',
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const NotificationsPage(),
+                          ),
+                        );
+                      },
                     ),
                     _NavItem(
                       icon: Icons.location_on_outlined,
@@ -133,7 +178,34 @@ class HomeNavbar extends StatelessWidget {
                         );
                       },
                     ),
+                    _NavItem(
+                      icon: Icons.person_outline,
+                      title: 'Profile',
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const ProfilePage(),
+                          ),
+                        );
+                      },
+                    ),
                     const _NavItem(
+                      icon: Icons.star_border,
+                      title: 'Order Review',
+                    ),
+                    _NavItem(
+                      icon: Icons.message_outlined,
+                      title: 'Message',
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const MassagePage(),
+                          ),
+                        );
+                      },
+                    ),
                       icon: Icons.person_outline,
                       title: 'Profile',
                     ),
