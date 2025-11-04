@@ -6,7 +6,6 @@ import 'package:ombe/pages/blog_detail_page.dart';
 import 'package:ombe/pages/notifications_page.dart';
 import 'package:ombe/pages/profile_page.dart';
 import 'package:ombe/pages/checkout/tracking_order_page.dart';
-import 'package:ombe/pages/my_orders_screen.dart';
 import 'package:ombe/pages/order_review_page.dart';
 import 'package:ombe/pages/rewards_page.dart';
 import 'package:ombe/pages/stores_location_page.dart';
@@ -27,6 +26,7 @@ class HomeNavbar extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Header
             Padding(
               padding: const EdgeInsets.fromLTRB(8, 12, 8, 12),
               child: Row(
@@ -53,6 +53,8 @@ class HomeNavbar extends StatelessWidget {
                 ],
               ),
             ),
+
+            // Menu list
             Expanded(
               child: SingleChildScrollView(
                 child: Column(
@@ -88,11 +90,6 @@ class HomeNavbar extends StatelessWidget {
                       },
                     ),
                     _NavItem(
-                    const _NavItem(
-                      icon: Icons.description_outlined,
-                      title: 'Blog',
-                    ),
-                    const _NavItem(
                       icon: Icons.article_outlined,
                       title: 'Blog Detail',
                       onTap: () {
@@ -103,17 +100,12 @@ class HomeNavbar extends StatelessWidget {
                               title: "Nature's Ingredients",
                               imagePath: 'assets/images/blog_1.jpg',
                               content:
-                                  'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.',
+                                  'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s.',
                             ),
                           ),
                         );
                       },
                     ),
-                    const _NavItem(
-                      icon: Icons.favorite_border,
-                      title: 'Wishlist',
-                    ),
-                    _NavItem(
                     _NavItem(
                       icon: Icons.favorite_border,
                       title: 'Wishlist',
@@ -127,7 +119,7 @@ class HomeNavbar extends StatelessWidget {
                         );
                       },
                     ),
-                    const _NavItem(
+                    _NavItem(
                       icon: Icons.notifications_none,
                       title: 'Notifications (2)',
                       onTap: () {
@@ -190,25 +182,6 @@ class HomeNavbar extends StatelessWidget {
                         );
                       },
                     ),
-                    const _NavItem(
-                      icon: Icons.star_border,
-                      title: 'Order Review',
-                    ),
-                    _NavItem(
-                      icon: Icons.message_outlined,
-                      title: 'Message',
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const MassagePage(),
-                          ),
-                        );
-                      },
-                    ),
-                      icon: Icons.person_outline,
-                      title: 'Profile',
-                    ),
                     _NavItem(
                       icon: Icons.star_border,
                       title: 'Order Review',
@@ -222,9 +195,17 @@ class HomeNavbar extends StatelessWidget {
                         );
                       },
                     ),
-                    const _NavItem(
+                    _NavItem(
                       icon: Icons.message_outlined,
                       title: 'Message',
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const MassagePage(),
+                          ),
+                        );
+                      },
                     ),
                     const _NavItem(
                       icon: Icons.grid_view_outlined,
@@ -238,12 +219,16 @@ class HomeNavbar extends StatelessWidget {
                 ),
               ),
             ),
+
             const Divider(height: 1, color: HomeNavbar.kSoftGrey),
+
             const _NavItem(
               icon: Icons.power_settings_new,
               title: 'Logout',
               color: Colors.red,
             ),
+
+            // Footer
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 0, 24),
               child: Column(
