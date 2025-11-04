@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:ombe/pages/checkout/tracking_order_page.dart';
 import 'package:ombe/pages/my_orders_screen.dart';
+import 'package:ombe/pages/order_review_page.dart';
+import 'package:ombe/pages/rewards_page.dart';
+import 'package:ombe/pages/stores_location_page.dart';
+import 'package:ombe/pages/wishlist_page.dart';
 
 class HomeNavbar extends StatelessWidget {
   const HomeNavbar({super.key});
@@ -65,39 +70,98 @@ class HomeNavbar extends StatelessWidget {
                       },
                     ),
                     const _NavItem(
-                        icon: Icons.description_outlined, title: 'Blog'),
+                      icon: Icons.description_outlined,
+                      title: 'Blog',
+                    ),
                     const _NavItem(
                       icon: Icons.article_outlined,
                       title: 'Blog Detail',
                     ),
-                    const _NavItem(
-                        icon: Icons.favorite_border, title: 'Wishlist'),
+                    _NavItem(
+                      icon: Icons.favorite_border,
+                      title: 'Wishlist',
+                      onTap: () {
+                        Navigator.pop(context);
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const WishlistScreen(),
+                          ),
+                        );
+                      },
+                    ),
                     const _NavItem(
                       icon: Icons.notifications_none,
                       title: 'Notifications (2)',
                     ),
-                    const _NavItem(
+                    _NavItem(
                       icon: Icons.location_on_outlined,
                       title: 'Store Locations',
+                      onTap: () {
+                        Navigator.pop(context);
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const OurStoresScreen(),
+                          ),
+                        );
+                      },
                     ),
-                    const _NavItem(
+                    _NavItem(
                       icon: Icons.access_time,
                       title: 'Delivery Tracking',
+                      onTap: () {
+                        Navigator.pop(context);
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const TrackingOrderPage(),
+                          ),
+                        );
+                      },
                     ),
-                    const _NavItem(
+                    _NavItem(
                       icon: Icons.store_mall_directory_outlined,
                       title: 'Rewards',
+                      onTap: () {
+                        Navigator.pop(context);
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const RewardsPage(),
+                          ),
+                        );
+                      },
                     ),
                     const _NavItem(
-                        icon: Icons.person_outline, title: 'Profile'),
+                      icon: Icons.person_outline,
+                      title: 'Profile',
+                    ),
+                    _NavItem(
+                      icon: Icons.star_border,
+                      title: 'Order Review',
+                      onTap: () {
+                        Navigator.pop(context);
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const OrderReviewPage(),
+                          ),
+                        );
+                      },
+                    ),
                     const _NavItem(
-                        icon: Icons.star_border, title: 'Order Review'),
+                      icon: Icons.message_outlined,
+                      title: 'Message',
+                    ),
                     const _NavItem(
-                        icon: Icons.message_outlined, title: 'Message'),
+                      icon: Icons.grid_view_outlined,
+                      title: 'Elements',
+                    ),
                     const _NavItem(
-                        icon: Icons.grid_view_outlined, title: 'Elements'),
-                    const _NavItem(
-                        icon: Icons.settings_outlined, title: 'Setting'),
+                      icon: Icons.settings_outlined,
+                      title: 'Setting',
+                    ),
                   ],
                 ),
               ),

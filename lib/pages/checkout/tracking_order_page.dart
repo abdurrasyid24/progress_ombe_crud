@@ -219,7 +219,6 @@ class _TrackingOrderPageState extends State<TrackingOrderPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Lokasi Pickup
                           _buildLocationRow(
                             icon: Icons.location_on,
                             title: 'Sweet Corner St.',

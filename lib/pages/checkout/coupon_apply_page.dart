@@ -167,7 +167,6 @@ class _CouponApplyPageState extends State<CouponApplyPage> {
     );
   }
 
-  /// Tombol "NEXT"
   Widget _buildNextButton(BuildContext context) {
     return Padding(
       padding: EdgeInsets.fromLTRB(
