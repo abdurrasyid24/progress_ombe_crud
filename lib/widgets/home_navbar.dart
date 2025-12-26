@@ -10,9 +10,13 @@ import 'package:ombe/pages/order_review_page.dart';
 import 'package:ombe/pages/rewards_page.dart';
 import 'package:ombe/pages/stores_location_page.dart';
 import 'package:ombe/pages/wishlist_page.dart';
+import 'package:ombe/pages/admin/admin_login_page.dart';
+import 'package:ombe/services/auth_service.dart';
 
 class HomeNavbar extends StatelessWidget {
-  const HomeNavbar({super.key});
+  final VoidCallback? onRefreshNeeded;
+
+  const HomeNavbar({super.key, this.onRefreshNeeded});
 
   static const kGreen = Color(0xFF1E6B4C);
   static const kGrey = Color(0xFF9FA5B0);
@@ -220,10 +224,39 @@ class HomeNavbar extends StatelessWidget {
 
             const Divider(height: 1, color: HomeNavbar.kSoftGrey),
 
-            const _NavItem(
+            _NavItem(
+              icon: Icons.admin_panel_settings,
+              title: 'Admin Panel',
+              color: Colors.blue,
+              onTap: () async {
+                Navigator.pop(context); // Close drawer first
+                final result = await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const AdminLoginPage(),
+                  ),
+                );
+                // Refresh home screen jika ada perubahan data
+                if (result == true) {
+                  onRefreshNeeded?.call();
+                }
+              },
+            ),
+            _NavItem(
               icon: Icons.power_settings_new,
               title: 'Logout',
               color: Colors.red,
+              onTap: () async {
+                final authService = AuthService();
+                await authService.logout();
+                if (context.mounted) {
+                  Navigator.pushNamedAndRemoveUntil(
+                    context,
+                    '/login',
+                    (route) => false,
+                  );
+                }
+              },
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 0, 24),

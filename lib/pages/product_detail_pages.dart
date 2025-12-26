@@ -93,12 +93,57 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                         child: Center(
                           child: Transform.rotate(
                             angle: -0.12,
-                            child: Image.asset(
-                              p.imagePath,
-                              width: 300,
-                              height: 300,
-                              fit: BoxFit.contain,
-                            ),
+                            child: p.image != null
+                                ? Image.network(
+                                    'http://10.0.2.2:8000/storage/${p.image}',
+                                    width: 300,
+                                    height: 300,
+                                    fit: BoxFit.contain,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return Container(
+                                        width: 300,
+                                        height: 300,
+                                        color: Colors.grey[200],
+                                        child: const Icon(
+                                          Icons.image_not_supported,
+                                          size: 80,
+                                          color: Colors.grey,
+                                        ),
+                                      );
+                                    },
+                                    loadingBuilder:
+                                        (context, child, loadingProgress) {
+                                          if (loadingProgress == null)
+                                            return child;
+                                          return Container(
+                                            width: 300,
+                                            height: 300,
+                                            alignment: Alignment.center,
+                                            child: CircularProgressIndicator(
+                                              color: kGreen,
+                                              value:
+                                                  loadingProgress
+                                                          .expectedTotalBytes !=
+                                                      null
+                                                  ? loadingProgress
+                                                            .cumulativeBytesLoaded /
+                                                        loadingProgress
+                                                            .expectedTotalBytes!
+                                                  : null,
+                                            ),
+                                          );
+                                        },
+                                  )
+                                : Container(
+                                    width: 300,
+                                    height: 300,
+                                    color: Colors.grey[200],
+                                    child: const Icon(
+                                      Icons.image,
+                                      size: 80,
+                                      color: Colors.grey,
+                                    ),
+                                  ),
                           ),
                         ),
                       ),
@@ -351,6 +396,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
     );
   }
 }
+
 class _OmbeThumb extends SliderComponentShape {
   @override
   Size getPreferredSize(bool isEnabled, bool isDiscrete) => const Size(32, 32);

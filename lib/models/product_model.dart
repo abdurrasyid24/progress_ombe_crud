@@ -1,68 +1,118 @@
 class Product {
+  final int id;
+  final int userId;
   final String name;
+  final String? description;
   final double price;
-  final double oldPrice;
-  final String imagePath;
-  final double rating;
-  final int points;
+  final String? image;
+  final int stock;
+  final String? category;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final User? user;
 
-  const Product({
+  // GitHub properties for dummy data
+  final String imagePath;
+  final double oldPrice;
+
+  Product({
+    required this.id,
+    required this.userId,
     required this.name,
+    this.description,
     required this.price,
-    required this.oldPrice,
-    required this.imagePath,
-    this.rating = 3.8,
-    this.points = 50,
+    this.image,
+    required this.stock,
+    this.category,
+    required this.createdAt,
+    required this.updatedAt,
+    this.user,
+    this.imagePath = 'assets/images/product_placeholder.png',
+    this.oldPrice = 0.0,
   });
+
+  factory Product.fromJson(Map<String, dynamic> json) {
+    return Product(
+      id: json['id'] ?? 0,
+      userId: json['user_id'] ?? 0,
+      name: json['name'] ?? '',
+      description: json['description'],
+      price: double.tryParse(json['price']?.toString() ?? '0') ?? 0.0,
+      image: json['image'],
+      stock: json['stock'] ?? 0,
+      category: json['category'],
+      createdAt: DateTime.parse(
+        json['created_at'] ?? DateTime.now().toIso8601String(),
+      ),
+      updatedAt: DateTime.parse(
+        json['updated_at'] ?? DateTime.now().toIso8601String(),
+      ),
+      user: json['user'] != null ? User.fromJson(json['user']) : null,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'user_id': userId,
+      'name': name,
+      'description': description,
+      'price': price,
+      'image': image,
+      'stock': stock,
+      'category': category,
+      'created_at': createdAt.toIso8601String(),
+      'updated_at': updatedAt.toIso8601String(),
+    };
+  }
+
+  String get imageUrl {
+    if (image != null && image!.isNotEmpty) {
+      return 'http://127.0.0.1:8000/storage/$image';
+    }
+    return 'https://via.placeholder.com/150';
+  }
 }
 
-const List<Product> dummyProducts = [
-  Product(
-    name: 'Creamy Ice Coffee',
-    price: 5.8,
-    oldPrice: 9.9,
-    imagePath: 'assets/images/cup_1.png',
-    rating: 4.2,
-    points: 60,
-  ),
-  Product(
-    name: 'Indonesian Tea',
-    price: 2.5,
-    oldPrice: 5.4,
-    imagePath: 'assets/images/cup_2.png',
-    rating: 3.9,
-    points: 40,
-  ),
-  Product(
-    name: 'Choco Latte',
-    price: 4.2,
-    oldPrice: 6.0,
-    imagePath: 'assets/images/cup_3.png',
-    rating: 4.5,
-    points: 55,
-  ),
-  Product(
-    name: 'Vanilla Espresso',
-    price: 6.0,
-    oldPrice: 8.5,
-    imagePath: 'assets/images/cup_3.png',
-    rating: 4.0,
-    points: 45,
-  ),
-];
+class User {
+  final int id;
+  final String name;
+  final String email;
+  final String? bio;
+  final String? profileImage;
 
+  User({
+    required this.id,
+    required this.name,
+    required this.email,
+    this.bio,
+    this.profileImage,
+  });
 
-final featuredProducts = [
-  Product(
-    name: 'Hot Creamy Cappuccino Latte Ombe',
-    price: 12.6,
-    oldPrice: 15.0,
-    imagePath: 'assets/images/featured_1.jpg',
-  ),
-  Product(
-    name: 'Creamy Mocha Ome Coffee',
-    price: 11.8,
-    oldPrice: 13.0,
-    imagePath: 'assets/images/featured_2.jpg',
-  ),
-];
+  factory User.fromJson(Map<String, dynamic> json) {
+    return User(
+      id: json['id'] ?? 0,
+      name: json['name'] ?? '',
+      email: json['email'] ?? '',
+      bio: json['bio'],
+      profileImage: json['profile_image'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'email': email,
+      'bio': bio,
+      'profile_image': profileImage,
+    };
+  }
+
+  String get profileImageUrl {
+    if (profileImage != null && profileImage!.isNotEmpty) {
+      return 'http://127.0.0.1:8000/storage/$profileImage';
+    }
+    return 'https://via.placeholder.com/150';
+  }
+}

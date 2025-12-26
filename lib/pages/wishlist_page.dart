@@ -10,25 +10,25 @@ class WishlistScreen extends StatelessWidget {
       'imageUrl': 'assets/images/featured_1.jpg',
       'title': 'Brown Hand Watch',
       'variant': 'White Stripes',
-      'price': '69.4'
+      'price': '69.4',
     },
     {
       'imageUrl': 'assets/images/featured_2.jpg',
       'title': 'Possil Leather Watch',
       'variant': 'White Stripes',
-      'price': '79.4'
+      'price': '79.4',
     },
     {
       'imageUrl': 'assets/images/featured_3.jpg',
       'title': 'Super Red Naiki Shoes',
       'variant': 'Red Edition',
-      'price': '99.9'
+      'price': '99.9',
     },
     {
       'imageUrl': 'assets/images/featured_4.jpg',
       'title': 'Elegant Silver Watch',
       'variant': 'Metal Strap',
-      'price': '88.0'
+      'price': '88.0',
     },
   ];
 
@@ -76,20 +76,10 @@ class WishlistScreen extends StatelessWidget {
                     variant: item['variant'],
                     price: item['price'],
                     onTap: () {
-                      final product = Product(
-                        name: item['title'],
-                        price: double.parse(item['price']),
-                        oldPrice: double.parse(item['price']) + 10,
-                        imagePath: item['imageUrl'],
-                        rating: 4.5,
-                        points: 50,
-                      );
-
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              ProductDetailPage(product: product),
+                      // Wishlist feature not implemented with backend yet
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Product details coming soon!'),
                         ),
                       );
                     },
@@ -163,8 +153,7 @@ class _WishlistItemCard extends StatelessWidget {
                       width: 80,
                       height: 80,
                       color: Colors.grey[200],
-                      child:
-                          Icon(Icons.broken_image, color: Colors.grey[600]),
+                      child: Icon(Icons.broken_image, color: Colors.grey[600]),
                     );
                   },
                 ),
@@ -188,10 +177,7 @@ class _WishlistItemCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       'Variant: $variant',
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: Colors.grey[600],
-                      ),
+                      style: TextStyle(fontSize: 13, color: Colors.grey[600]),
                     ),
                     const SizedBox(height: 8),
                     Text(

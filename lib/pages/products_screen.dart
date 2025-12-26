@@ -22,16 +22,23 @@ class _ProductsScreenState extends State<ProductsScreen>
   static const Color kSearchBg = Color(0xFFF3F3F3);
 
   late TabController _tabController;
-  final List<String> _tabs = [
-    'Beverages',
-    'Brewed Coffee',
-    'Blended Coffee',
-    'Foods',
-  ];
+  late List<String> _tabs;
 
   @override
   void initState() {
     super.initState();
+    // Get unique categories from products
+    _tabs = widget.products
+        .where((p) => p.category != null && p.category!.isNotEmpty)
+        .map((p) => p.category!)
+        .toSet()
+        .toList();
+
+    // If no categories found, use default
+    if (_tabs.isEmpty) {
+      _tabs = ['All'];
+    }
+
     _tabController = TabController(length: _tabs.length, vsync: this);
     final i = _tabs.indexOf(widget.initialCategory);
     if (i != -1) _tabController.index = i;
@@ -106,33 +113,44 @@ class _ProductsScreenState extends State<ProductsScreen>
       ),
       body: TabBarView(
         controller: _tabController,
-        children: _tabs.map((_) {
-          return ListView.builder(
-            padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
-            itemCount: widget.products.length,
-            itemBuilder: (context, index) {
-              final p = widget.products[index];
-              return GestureDetector(
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => ProductDetailPage(product: p),
-                    ),
-                  );
-                },
-                child: _rowItem(context, p),
-              );
-            },
-          );
+        children: _tabs.map((category) {
+          // Filter products by category
+          final filteredProducts = widget.products
+              .where((p) => p.category == category)
+              .toList();
+
+          return filteredProducts.isEmpty
+              ? const Center(
+                  child: Text(
+                    'No products in this category',
+                    style: TextStyle(color: Colors.grey),
+                  ),
+                )
+              : ListView.builder(
+                  padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
+                  itemCount: filteredProducts.length,
+                  itemBuilder: (context, index) {
+                    final p = filteredProducts[index];
+                    return GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => ProductDetailPage(product: p),
+                          ),
+                        );
+                      },
+                      child: _rowItem(context, p),
+                    );
+                  },
+                );
         }).toList(),
       ),
     );
   }
 
   Widget _rowItem(BuildContext context, Product p) {
-    final bool isTea = p.name.toLowerCase().contains('tea');
-    final String subtitle = isTea ? 'Tea, Lemon' : 'Coffee';
+    final String subtitle = p.category ?? 'Uncategorized';
 
     return Container(
       margin: const EdgeInsets.only(bottom: 18),
@@ -145,12 +163,51 @@ class _ProductsScreenState extends State<ProductsScreen>
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(16),
-                child: Image.asset(
-                  p.imagePath,
-                  width: 118,
-                  height: 150,
-                  fit: BoxFit.cover,
-                ),
+                child: p.image != null
+                    ? Image.network(
+                        'http://10.0.2.2:8000/storage/${p.image}',
+                        width: 118,
+                        height: 150,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Container(
+                            width: 118,
+                            height: 150,
+                            color: Colors.grey[200],
+                            child: const Icon(
+                              Icons.image_not_supported,
+                              size: 40,
+                              color: Colors.grey,
+                            ),
+                          );
+                        },
+                        loadingBuilder: (context, child, loadingProgress) {
+                          if (loadingProgress == null) return child;
+                          return Container(
+                            width: 118,
+                            height: 150,
+                            color: Colors.grey[100],
+                            alignment: Alignment.center,
+                            child: CircularProgressIndicator(
+                              color: kGreen,
+                              value: loadingProgress.expectedTotalBytes != null
+                                  ? loadingProgress.cumulativeBytesLoaded /
+                                        loadingProgress.expectedTotalBytes!
+                                  : null,
+                            ),
+                          );
+                        },
+                      )
+                    : Container(
+                        width: 118,
+                        height: 150,
+                        color: Colors.grey[200],
+                        child: const Icon(
+                          Icons.image,
+                          size: 40,
+                          color: Colors.grey,
+                        ),
+                      ),
               ),
               Positioned(
                 bottom: -10,

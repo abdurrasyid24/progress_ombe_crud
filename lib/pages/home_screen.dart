@@ -1,8 +1,12 @@
+﻿import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:ombe/pages/my_orders_screen.dart';
 import 'package:ombe/widgets/home_navbar.dart';
 import '../models/product_model.dart';
 import '../models/category_model.dart';
+import '../services/product_service.dart';
+import '../services/category_service.dart';
+import '../services/auth_service.dart';
 import 'product_detail_pages.dart';
 import 'products_screen.dart';
 
@@ -17,11 +21,76 @@ class _HomeScreenState extends State<HomeScreen> {
   static const Color kGreen = Color(0xFF1E6B4C);
   static const Color kSearchBg = Color(0xFFF3F3F3);
 
+  final _productService = ProductService();
+  final _categoryService = CategoryService();
+  final _authService = AuthService();
+  List<Product> _products = [];
+  List<Category> _categories = [];
+  bool _isLoading = true;
+  String? _userName;
+  Timer? _autoRefreshTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadData();
+    // Auto refresh setiap 30 detik
+    _autoRefreshTimer = Timer.periodic(const Duration(seconds: 30), (timer) {
+      _loadData();
+    });
+  }
+
+  @override
+  void dispose() {
+    _autoRefreshTimer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _loadData() async {
+    setState(() => _isLoading = true);
+
+    // Load user data
+    final userData = await _authService.getUserData();
+    if (userData != null) {
+      setState(() => _userName = userData['name']);
+    }
+
+    // Load products
+    final productResult = await _productService.getProducts();
+
+    // Load categories
+    final categoryResult = await _categoryService.getCategories();
+
+    if (productResult['success']) {
+      setState(() {
+        _products = productResult['products'];
+      });
+    } else {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              productResult['message'] ?? 'Failed to load products',
+            ),
+          ),
+        );
+      }
+    }
+
+    if (categoryResult['success']) {
+      setState(() {
+        _categories = categoryResult['categories'];
+      });
+    }
+
+    setState(() => _isLoading = false);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      drawer: HomeNavbar(),
+      drawer: HomeNavbar(onRefreshNeeded: _loadData),
       body: SafeArea(
         child: CustomScrollView(
           clipBehavior: Clip.none,
@@ -33,15 +102,15 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: const [
-                        Text(
+                      children: [
+                        const Text(
                           'Good Morning',
                           style: TextStyle(fontSize: 13, color: Colors.black87),
                         ),
-                        SizedBox(height: 2),
+                        const SizedBox(height: 2),
                         Text(
-                          'Williams',
-                          style: TextStyle(
+                          _userName ?? 'User',
+                          style: const TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w700,
                             color: Colors.black,
@@ -129,37 +198,56 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 60)),
-            SliverToBoxAdapter(
-              child: SizedBox(
-                height: 260,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.only(left: 20, right: 10),
-                  clipBehavior: Clip.none,
-                  itemCount: dummyProducts.length,
-                  itemBuilder: (context, index) {
-                    final p = dummyProducts[index];
-                    return GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => ProductDetailPage(product: p),
-                          ),
-                        );
-                      },
-                      child: _heroProductCard(
-                        title: p.name,
-                        price: p.price,
-                        oldPrice: p.oldPrice,
-                        imagePath: p.imagePath,
-                        isFirst: index == 0,
+            _isLoading
+                ? SliverToBoxAdapter(
+                    child: Container(
+                      height: 260,
+                      alignment: Alignment.center,
+                      child: const CircularProgressIndicator(color: kGreen),
+                    ),
+                  )
+                : _products.isEmpty
+                ? SliverToBoxAdapter(
+                    child: Container(
+                      height: 260,
+                      alignment: Alignment.center,
+                      child: const Text(
+                        'No products available',
+                        style: TextStyle(color: Colors.grey),
                       ),
-                    );
-                  },
-                ),
-              ),
-            ),
+                    ),
+                  )
+                : SliverToBoxAdapter(
+                    child: SizedBox(
+                      height: 260,
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.only(left: 20, right: 10),
+                        clipBehavior: Clip.none,
+                        itemCount: _products.take(5).length,
+                        itemBuilder: (context, index) {
+                          final p = _products[index];
+                          return GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => ProductDetailPage(product: p),
+                                ),
+                              );
+                            },
+                            child: _heroProductCard(
+                              title: p.name,
+                              price: p.price,
+                              oldPrice: p.oldPrice,
+                              imageUrl: p.image,
+                              isFirst: index == 0,
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
             const SliverToBoxAdapter(child: SizedBox(height: 22)),
             const SliverToBoxAdapter(
               child: Padding(
@@ -171,34 +259,44 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 14)),
-            SliverToBoxAdapter(
-              child: SizedBox(
-                height: 90,
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  itemCount: dummyCategories.length,
-                  separatorBuilder: (_, __) => const SizedBox(width: 12),
-                  itemBuilder: (context, index) {
-                    final c = dummyCategories[index];
-                    return GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => ProductsScreen(
-                              initialCategory: c.label,
-                              products: featuredProducts,
-                            ),
-                          ),
-                        );
-                      },
-                      child: _categoryCard(c),
-                    );
-                  },
-                ),
-              ),
-            ),
+            _categories.isEmpty
+                ? const SliverToBoxAdapter(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 20),
+                      child: Text(
+                        'No categories available',
+                        style: TextStyle(color: Colors.grey, fontSize: 13),
+                      ),
+                    ),
+                  )
+                : SliverToBoxAdapter(
+                    child: SizedBox(
+                      height: 90,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        itemCount: _categories.length,
+                        separatorBuilder: (_, __) => const SizedBox(width: 12),
+                        itemBuilder: (context, index) {
+                          final c = _categories[index];
+                          return GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => ProductsScreen(
+                                    initialCategory: c.label,
+                                    products: _products,
+                                  ),
+                                ),
+                              );
+                            },
+                            child: _categoryCard(c),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
             const SliverToBoxAdapter(child: SizedBox(height: 20)),
             SliverToBoxAdapter(
               child: Padding(
@@ -220,7 +318,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           MaterialPageRoute(
                             builder: (_) => ProductsScreen(
                               initialCategory: 'Beverages',
-                              products: featuredProducts,
+                              products: _products,
                             ),
                           ),
                         );
@@ -242,7 +340,7 @@ class _HomeScreenState extends State<HomeScreen> {
             SliverList(
               delegate: SliverChildListDelegate([
                 Column(
-                  children: featuredProducts.map((product) {
+                  children: _products.map((product) {
                     return GestureDetector(
                       onTap: () {
                         Navigator.push(
@@ -253,10 +351,10 @@ class _HomeScreenState extends State<HomeScreen> {
                         );
                       },
                       child: _featuredItem(
-                        imagePath: product.imagePath,
+                        imageUrl: product.image,
                         name: product.name,
                         price: product.price,
-                        points: product.name.contains('Cappuccino') ? 50 : 45,
+                        points: 45,
                       ),
                     );
                   }).toList(),
@@ -273,7 +371,7 @@ class _HomeScreenState extends State<HomeScreen> {
     required String title,
     required double price,
     required double oldPrice,
-    required String imagePath,
+    required String? imageUrl,
     bool isFirst = false,
   }) {
     const double cardWidth = 195.0;
@@ -296,7 +394,42 @@ class _HomeScreenState extends State<HomeScreen> {
             top: -40,
             left: 10,
             right: 10,
-            child: Image.asset(imagePath, width: 180, fit: BoxFit.contain),
+            child: imageUrl != null
+                ? Image.network(
+                    'http://10.0.2.2:8000/storage/$imageUrl',
+                    width: 180,
+                    fit: BoxFit.contain,
+                    loadingBuilder: (context, child, loadingProgress) {
+                      if (loadingProgress == null) return child;
+                      return Container(
+                        width: 180,
+                        height: 180,
+                        alignment: Alignment.center,
+                        child: CircularProgressIndicator(
+                          color: Colors.white,
+                          strokeWidth: 2,
+                        ),
+                      );
+                    },
+                    errorBuilder: (context, error, stack) {
+                      return Container(
+                        width: 180,
+                        height: 180,
+                        alignment: Alignment.center,
+                        child: Icon(
+                          Icons.image_not_supported,
+                          size: 50,
+                          color: Colors.white54,
+                        ),
+                      );
+                    },
+                  )
+                : Container(
+                    width: 180,
+                    height: 180,
+                    alignment: Alignment.center,
+                    child: Icon(Icons.image, size: 50, color: Colors.white54),
+                  ),
           ),
           Positioned.fill(
             child: Align(
@@ -340,7 +473,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ],
                     ),
-                    SizedBox(height: 6,)
+                    SizedBox(height: 6),
                   ],
                 ),
               ),
@@ -403,7 +536,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _featuredItem({
-    required String imagePath,
+    required String? imageUrl,
     required String name,
     required double price,
     required int points,
@@ -418,12 +551,42 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(16),
-                child: Image.asset(
-                  imagePath,
-                  width: 88,
-                  height: 120,
-                  fit: BoxFit.cover,
-                ),
+                child: imageUrl != null
+                    ? Image.network(
+                        'http://10.0.2.2:8000/storage/$imageUrl',
+                        width: 88,
+                        height: 120,
+                        fit: BoxFit.cover,
+                        loadingBuilder: (context, child, loadingProgress) {
+                          if (loadingProgress == null) return child;
+                          return Container(
+                            width: 88,
+                            height: 120,
+                            color: Colors.grey[300],
+                            child: Center(
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            ),
+                          );
+                        },
+                        errorBuilder: (context, error, stack) {
+                          return Container(
+                            width: 88,
+                            height: 120,
+                            color: Colors.grey[300],
+                            child: Icon(
+                              Icons.image,
+                              size: 40,
+                              color: Colors.grey,
+                            ),
+                          );
+                        },
+                      )
+                    : Container(
+                        width: 88,
+                        height: 120,
+                        color: Colors.grey[300],
+                        child: Icon(Icons.image, size: 40, color: Colors.grey),
+                      ),
               ),
               Positioned(
                 bottom: -8,

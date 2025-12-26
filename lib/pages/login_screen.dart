@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'home_screen.dart';
 import 'create_account_screen.dart';
+import '../services/auth_service.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -11,15 +12,55 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   int _page = 0;
+  bool _isLoading = false;
 
-  final _emailC = TextEditingController(text: 'info@example.com');
+  final _emailC = TextEditingController();
   final _passC = TextEditingController();
+  final _authService = AuthService();
 
   static const _green = Color(0xFF007344);
   static const _blueFb = Color(0xFF2F6FE8);
   static const _cream = Color(0xFFF4D9A4);
 
   static const double _maxWidth = 392;
+
+  Future<void> _handleLogin() async {
+    if (_emailC.text.isEmpty || _passC.text.isEmpty) {
+      _showError('Please enter email and password');
+      return;
+    }
+
+    setState(() => _isLoading = true);
+
+    final result = await _authService.login(
+      email: _emailC.text.trim(),
+      password: _passC.text,
+    );
+
+    setState(() => _isLoading = false);
+
+    if (result['success']) {
+      if (mounted) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (_) => const HomeScreen()),
+        );
+      }
+    } else {
+      _showError(result['message'] ?? 'Login failed');
+    }
+  }
+
+  void _showError(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: Colors.red,
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +83,7 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
   }
+
   Widget _buildChoose() {
     return SingleChildScrollView(
       key: const ValueKey('choose'),
@@ -72,7 +114,7 @@ class _LoginScreenState extends State<LoginScreen> {
               iconColor: _green,
               onTap: () => setState(() => _page = 1),
             ),
-            // jarak dibesarkan biar FB punya “ruang” sendiri
+            // jarak dibesarkan biar FB punya "ruang" sendiri
             const SizedBox(height: 32),
             _ActionBtn(
               label: 'Login With Facebook',
@@ -189,12 +231,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 width: double.infinity,
                 height: 56,
                 child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(builder: (_) => const HomeScreen()),
-                    );
-                  },
+                  onPressed: _isLoading ? null : _handleLogin,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: _green,
                     shape: RoundedRectangleBorder(
@@ -202,15 +239,24 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     elevation: 0,
                   ),
-                  child: const Text(
-                    'LOGIN',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white,
-                      letterSpacing: 0.5,
-                    ),
-                  ),
+                  child: _isLoading
+                      ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                            color: Colors.white,
+                            strokeWidth: 2,
+                          ),
+                        )
+                      : const Text(
+                          'LOGIN',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
                 ),
               ),
               const SizedBox(height: 24),
@@ -279,6 +325,7 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
   }
+
   Widget _buildForgot() {
     return Align(
       alignment: Alignment.topCenter,
@@ -396,6 +443,7 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 }
+
 class _CenterLogo extends StatelessWidget {
   const _CenterLogo();
 
@@ -450,7 +498,7 @@ class _TopLogoCentered extends StatelessWidget {
         const Text(
           'Ombe',
           style: TextStyle(
-            fontSize: 28, 
+            fontSize: 28,
             fontWeight: FontWeight.w700,
             color: Color(0xFF121212),
             letterSpacing: -0.5,
